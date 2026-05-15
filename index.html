@@ -1,0 +1,260 @@
+# Mobile-Fortress
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>川習會維安焦點：移動堡壘「野獸」全解構</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;900&display=swap');
+        
+        :root {
+            --deep-blue: #00122e;
+            --highlight-yellow: #facc15;
+            --pure-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--deep-blue);
+            color: var(--pure-white);
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 新聞跑馬燈 */
+        .ticker-wrap {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            height: 35px;
+            background-color: #991b1b;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+        }
+        .ticker {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+            font-weight: bold;
+            color: white;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 圖片美化 */
+        .img-box {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .img-box:hover {
+            transform: scale(1.02);
+            border-color: var(--highlight-yellow);
+        }
+
+        /* JS 互動熱點區域 */
+        .hotspot-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: rgba(250, 204, 21, 0.8);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 0 rgba(250, 204, 21, 0.4);
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(250, 204, 21, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+        }
+
+        /* 互動說明視窗 */
+        #info-panel {
+            min-height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--highlight-yellow);
+            transition: all 0.5s ease;
+        }
+
+        .highlight-text {
+            color: var(--highlight-yellow);
+            font-size: 1.2em;
+            font-weight: 900;
+        }
+
+        h1, h2 {
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="pt-10">
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            🚨【2026 川習北京高峰會】美國總統專屬座駕「野獸」(The Beast) 抵達北京 🚨 國安級維安部署 🚨 移動堡壘維安實力全球矚目 🚨 最新一代凱迪拉克裝甲車技術細節首度解密 🚨
+        </div>
+    </div>
+
+    <section class="container mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="img-box">
+                <img src="title1.png" alt="Beast Title 1" class="w-full h-auto">
+            </div>
+            <div class="text-left">
+                <h1 class="text-6xl md:text-8xl font-black text-yellow-400 mb-4">THE BEAST</h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">移動的橢圓形辦公室</h2>
+                <p class="text-xl text-slate-300 leading-relaxed">
+                    這不是一輛轎車，而是一輛披著凱迪拉克外殼的「坦克」。在 2026 年北京高峰會中，它是川普總統最堅實的防線。
+                </p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 items-center mt-20">
+            <div class="order-2 md:order-1">
+                <h2 class="text-4xl font-bold text-yellow-400 mb-6">頂級國安規格部署</h2>
+                <p class="text-xl text-slate-300">
+                    單輛重達 9 公噸，每次出訪備有 2 至 3 輛外型完全相同的座車交替行駛，讓外界難判斷總統究竟在哪一輛車內。
+                </p>
+            </div>
+            <div class="img-box order-1 md:order-2">
+                <img src="title2.png" alt="Beast Title 2" class="w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black/30 py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-black text-center text-white mb-16">
+                <i class="fas fa-microchip text-yellow-400 mr-4"></i>互動解構：野獸專車內部細節
+            </h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <div class="lg:w-2/3 hotspot-container">
+                    <img src="technical.png" alt="Beast Technical" class="w-full rounded-lg shadow-2xl">
+                    
+                    <div class="dot" style="top: 15%; left: 30%;" onclick="updateInfo('車門 (DOORS)', '厚度超過 20 公分（約 8 英吋），重量與波音 757 的艙門相當。100% 氣密空間可阻絕生化攻擊。')">1</div>
+                    <div class="dot" style="top: 25%; left: 60%;" onclick="updateInfo('車窗 (WINDOWS)', '厚度達 12.7 公分（5 英吋），多層防彈玻璃與聚碳酸酯組成，抵擋大口徑子彈衝擊。')">2</div>
+                    <div class="dot" style="top: 85%; left: 45%;" onclick="updateInfo('防爆輪胎 (TYRES)', '凱夫拉（Kevlar）強化防爆胎，輪胎炸毀後內部的鋼製輪轂仍能支撐行駛。')">3</div>
+                    <div class="dot" style="top: 75%; left: 15%;" onclick="updateInfo('防護油箱 (FUEL TANK)', '披掛重裝甲並填充特殊泡沫，即使被直接擊中也不會起火爆炸。')">4</div>
+                    <div class="dot" style="top: 40%; left: 85%;" onclick="updateInfo('夜視系統', '配備紅外線夜視攝影機，在煙霧或完全無光環境下仍可高速行駛。')">5</div>
+                </div>
+
+                <div class="lg:w-1/3">
+                    <div id="info-panel" class="p-8 rounded-xl">
+                        <p class="text-slate-400 uppercase tracking-widest text-sm mb-2">點擊左圖黃色熱點</p>
+                        <h4 id="panel-title" class="text-3xl font-bold text-yellow-400 mb-4">功能說明</h4>
+                        <p id="panel-text" class="text-xl leading-relaxed text-slate-200">
+                            請點擊圖片上的數字標籤，查看這輛「移動堡壘」的防禦細節。
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-shield-alt text-3xl text-yellow-500"></i>
+                            <span class="text-lg">軍用級複合裝甲底盤</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-syringe text-3xl text-red-500"></i>
+                            <span class="text-lg">川普總統專屬備用血庫</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-satellite-dish text-3xl text-blue-500"></i>
+                            <span class="text-lg">衛星加密通訊中心</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-2 gap-16 mb-24 items-center">
+            <div class="img-box">
+                <img src="content1.png" alt="Content 1" class="w-full h-auto">
+            </div>
+            <div>
+                <h3 class="text-4xl font-bold text-yellow-400 mb-6">極致防禦裝甲</h3>
+                <ul class="space-y-4 text-xl">
+                    <li><span class="highlight-text">● 車門厚度：</span> 超過 20 公分，氣密防護 100%。</li>
+                    <li><span class="highlight-text">● 軍用車身：</span> 鋼、鋁、鈦及陶瓷材料複合裝甲。</li>
+                    <li><span class="highlight-text">● 底盤強化：</span> 可承受地雷或路邊炸彈直接衝擊。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-16 mb-24 items-center">
+            <div class="order-2 md:order-1 text-right">
+                <h3 class="text-4xl font-bold text-yellow-400 mb-6">生化與醫療救援系統</h3>
+                <ul class="space-y-4 text-xl">
+                    <li><span class="highlight-text">● 獨立供氧：</span> 車廂會自動密封並加壓。</li>
+                    <li><span class="highlight-text">● 總統血庫：</span> 備有血型完全匹配的儲備血漿。</li>
+                    <li><span class="highlight-text">● 戰地急救：</span> 車內等同小型移動手術室。</li>
+                </ul>
+            </div>
+            <div class="img-box order-1 md:order-2">
+                <img src="content2.png" alt="Content 2" class="w-full h-auto">
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="img-box">
+                <img src="content3.png" alt="Content 3" class="w-full h-auto">
+            </div>
+            <div>
+                <h3 class="text-4xl font-bold text-yellow-400 mb-6">移動的橢圓形辦公室</h3>
+                <ul class="space-y-4 text-xl">
+                    <li><span class="highlight-text">● 高度加密：</span> 直連五角大廈與衛星鏈路。</li>
+                    <li><span class="highlight-text">● 電子干擾：</span> 攔截非法無人機與遙控炸彈訊號。</li>
+                    <li><span class="highlight-text">● 進攻武器：</span> 隱藏式霰彈槍與催淚瓦斯系統。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 py-10 text-center text-slate-500">
+        <p>2026 Beijing Summit Special Report | The Beast Visualization Guide</p>
+    </footer>
+
+    <script>
+        function updateInfo(title, text) {
+            const panelTitle = document.getElementById('panel-title');
+            const panelText = document.getElementById('panel-text');
+            const panel = document.getElementById('info-panel');
+
+            // 消失動畫
+            panelTitle.style.opacity = '0';
+            panelText.style.opacity = '0';
+
+            setTimeout(() => {
+                panelTitle.innerText = title;
+                panelText.innerText = text;
+                
+                // 出現動畫
+                panelTitle.style.opacity = '1';
+                panelText.style.opacity = '1';
+                panel.style.backgroundColor = 'rgba(250, 204, 21, 0.1)';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
